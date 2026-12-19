@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prancha de comunicação</title>
+<meta name="description" content="Prancha de comunicação com imagens que falam: para quem ainda não comunica pela fala.">
+<meta name="theme-color" content="#fff3bf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prancha">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="app">
+  <section id="top">
+    <div class="strip">
+      <div id="phrase" aria-live="polite" aria-label="Frase"></div>
+      <div class="acts">
+        <button id="speak" class="big">Falar</button>
+        <button id="back" class="big" aria-label="Apagar o último cartão">Apagar</button>
+        <button id="clear" class="big">Limpar</button>
+        <button id="adult" class="adult" aria-label="Menu dos adultos: carregue sem largar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+          <span class="ring"></span>
+        </button>
+      </div>
+    </div>
+    <p id="said"></p>
+  </section>
+
+  <main id="board">
+    <div id="editbar" hidden>
+      <b>Modo de edição</b> · toque num cartão para mudar a foto, o nome ou escondê-lo.
+      <button id="doneEdit" class="tool primary">Terminar</button>
+    </div>
+    <div class="core" id="core" aria-label="Palavras sempre à mão"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="grid" role="tabpanel"></div>
+    <p class="hint" id="hint"></p>
+  </main>
+</div>
+
+<!-- Menu dos adultos -->
+<dialog id="menu">
+  <h3>Menu dos adultos</h3>
+  <div class="row"><button id="mEdit" class="tool primary">Editar cartões</button><button id="mGuide" class="tool">Abrir o guia</button></div>
+  <label>Tamanho dos cartões</label>
+  <div class="seg" id="mSize">
+    <button data-v="s" class="tool">Pequeno</button><button data-v="m" class="tool">Médio</button><button data-v="l" class="tool">Grande</button>
+  </div>
+  <label for="mRate">Velocidade da voz <span id="mRateV"></span></label>
+  <input id="mRate" type="range" min="0.6" max="1.3" step="0.05">
+  <label class="check"><input id="mTap" type="checkbox"> Dizer a palavra ao tocar em cada cartão</label>
+  <label>Cópia de segurança (fotos e cartões)</label>
+  <div class="row">
+    <button id="mSave" class="tool">Guardar cópia</button>
+    <label class="tool file">Repor cópia<input id="mLoad" type="file" accept="application/json,.json"></label>
+  </div>
+  <p class="small" id="mMsg"></p>
+  <div class="row"><button id="mClose" class="tool">Fechar</button></div>
+</dialog>
+
+<!-- Editar cartão -->
+<dialog id="dlg">
+  <form method="dialog" id="dform">
+    <h3 id="dtitle">Editar cartão</h3>
+    <div id="prev"></div>
+    <label class="tool file primary" style="margin-top:12px">Escolher foto<input id="dfile" type="file" accept="image/*"></label>
+    <label for="dname">Nome no cartão</label>
+    <input id="dname" type="text" autocomplete="off">
+    <label for="dsay">O que a voz diz (opcional)</label>
+    <input id="dsay" type="text" autocomplete="off" placeholder="Igual ao nome">
+    <label for="dkind">Cor (tipo de palavra)</label>
+    <select id="dkind">
+      <option value="p">Amarelo: pessoas</option>
+      <option value="a">Verde: ações</option>
+      <option value="s">Azul: sentimentos e descrições</option>
+      <option value="c">Laranja: coisas, comida, animais e lugares</option>
+      <option value="o">Rosa: conversa</option>
+      <option value="n">Vermelho: não e parar</option>
+    </select>
+    <label class="check"><input id="dhide" type="checkbox"> Esconder este cartão</label>
+    <div class="row">
+      <button class="tool primary" value="save">Guardar</button>
+      <button class="tool" id="dreset" type="button">Repor original</button>
+      <button class="tool danger" id="ddel" type="button" hidden>Apagar cartão</button>
+      <button class="tool" value="cancel">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Guia para os adultos -->
+<section id="guia" hidden>
+  <div class="gbar"><button id="gClose" class="tool primary">Voltar à prancha</button></div>
+  <div class="wrap">
+  <h2>Plano para começar a comunicar com imagens</h2>
+  <p class="lead">Quatro fases, ao longo de cerca de seis meses, para um adolescente que ainda não fala. Cada fase acrescenta cartões e um novo uso. Só se avança quando o anterior já sai com naturalidade. O ritmo pode ser mais lento, e não há problema nisso.</p>
+
+  <div class="phases" id="phases"></div>
+
+  <div class="cols">
+    <div>
+      <h3>Regras de ouro para os adultos</h3>
+      <ol class="rules">
+        <li><b>A prancha está sempre por perto:</b> em casa, no carro, na escola e nas terapias. Se não estiver à mão, não serve para comunicar.</li>
+        <li><b>Mostre como se faz, sem exigir:</b> toque no cartão enquanto diz a palavra ("Vamos <u>comer</u>"). É assim que se aprende uma língua: ouvindo e vendo os outros usá-la.</li>
+        <li><b>Espere 5 a 10 segundos</b> antes de ajudar, olhando com expectativa.</li>
+        <li><b>Responda sempre a um toque</b>, mesmo que pareça ao acaso. Se não puder ser, explique: toque em <i>Espera</i> e diga "depois do jantar".</li>
+        <li><b>Os cartões não mudam de lugar.</b> Com dificuldades motoras na fala, a memória do gesto ("o comer está ali") ajuda muito.</li>
+        <li><b>Aceite todas as formas de comunicar:</b> gestos, sons, apontar, levar o adulto pela mão. A prancha junta-se a elas, não as substitui.</li>
+        <li><b>Respeite os 13 anos:</b> use os temas de que gosta (música, tablet, animais) e uma linguagem da idade, sem infantilizar.</li>
+        <li><b>Celebre a comunicação, não a resposta certa.</b> Peça a toda a família para usar a prancha também quando fala com ele ou com ela.</li>
+      </ol>
+      <h3 style="margin-top:20px">O que significam as cores</h3>
+      <p style="margin:0">As cores seguem o código usado em comunicação aumentativa (chave de Fitzgerald). Ajudam a encontrar o tipo de palavra mais depressa.</p>
+      <div class="keyrow">
+        <span style="--k:var(--k-p)"><i></i>Pessoas</span>
+        <span style="--k:var(--k-a)"><i></i>Ações</span>
+        <span style="--k:var(--k-s)"><i></i>Sentimentos e descrições</span>
+        <span style="--k:var(--k-c)"><i></i>Coisas, comida, animais e lugares</span>
+        <span style="--k:var(--k-o)"><i></i>Conversa</span>
+        <span style="--k:var(--k-n)"><i></i>Não e parar</span>
+      </div>
+    </div>
+    <div>
+      <h3>Momentos do dia para praticar</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Momento</th><th>Cartões a mostrar</th><th>Exemplo do adulto</th></tr></thead>
+        <tbody id="routine"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h3>Porquê imagens, se a meta é falar?</h3>
+    <p style="margin:0">Na síndrome MED13L a criança costuma compreender bem mais do que consegue dizer, e a apraxia torna a fala muito difícil. Por isso recomenda-se comunicação aumentativa desde cedo. Num estudo de 2025, 41% das crianças já a usavam. Usar imagens não impede a fala; muitas vezes até a ajuda. Esta prancha é um ponto de partida. A terapeuta da fala pode depois passar para uma app completa (Grid, TD Snap, Proloquo2Go ou Livox) e ajustar o vocabulário.</p>
+  </div>
+  </div>
+</section>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
