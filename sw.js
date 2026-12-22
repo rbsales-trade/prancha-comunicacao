@@ -1,6 +1,6 @@
 // Guarda a app no tablet para funcionar sem internet.
 // Ao mudar algum ficheiro, aumente VERSAO para os tablets receberem a atualização.
-const VERSAO='prancha-v1';
+const VERSAO='prancha-v2';
 const FICHEIROS=['./','index.html','app.css','icons.js','app.js','guide.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
 
 self.addEventListener('install',e=>{

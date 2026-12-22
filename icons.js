@@ -115,6 +115,17 @@ const I={
  desenhar:`<g transform="rotate(40 32 32)"><rect x="24" y="2" width="16" height="44" fill="#fcc419" ${st()}/><path d="M24 46h16l-8 14z" fill="#f3d9b1" ${st()} stroke-linejoin="round"/><path d="M29.4 55.5L32 60l2.6-4.5z" fill="${K}"/><rect x="24" y="2" width="16" height="7" fill="#ff8fab" ${st()}/></g>`
 };
 
+// Separador "Exame": preparar uma ida ao hospital para um EEG
+const girl=(o={})=>person({sh:'#20c997',h:'long',hc:'#7a4a24',...o});
+I.hospital=`<rect x="9" y="16" width="46" height="42" fill="#fff" ${st()}/><rect x="22" y="6" width="20" height="20" rx="3" fill="#e03131" ${st()}/><path d="M32 10v12M26 16h12" stroke="#fff" stroke-width="4"/><g fill="#a5d8ff" ${st(1.2)}><rect x="14" y="31" width="8" height="8"/><rect x="42" y="31" width="8" height="8"/><rect x="14" y="44" width="8" height="8"/><rect x="42" y="44" width="8" height="8"/></g><rect x="26" y="40" width="12" height="18" fill="#74c0fc" ${st(1.5)}/><path d="M32 40v18" ${st(1.2)}/>`;
+I.deitar=`<path d="M5 26v32M59 40v18" ${st(3.5)} stroke-linecap="round"/><rect x="5" y="44" width="54" height="9" rx="2" fill="#e9ecef" ${st()}/><rect x="7" y="34" width="17" height="10" rx="4" fill="#fff" ${st()}/><circle cx="19" cy="29" r="8" fill="${SK}" ${st()}/><path d="M11 30c-1-7 3-10 9-10 3 0 5 1 6 3-6 0-9 2-10 9z" fill="#7a4a24"/><circle cx="21" cy="28" r="1.3" fill="${K}"/><path d="M27 44c0-8 5-11 12-11h8c7 0 11 4 11 11z" fill="#20c997" ${st()}/>`;
+I.touca=girl({extra:`<path d="M20 25c-1-11 5-16 12-16s13 5 12 16c-7-4-17-4-24 0z" fill="#4dabf7" ${st()}/><g fill="#fff" ${st(1)}><circle cx="25" cy="18" r="2"/><circle cx="32" cy="14" r="2"/><circle cx="39" cy="18" r="2"/><circle cx="32" cy="20" r="2"/></g>`});
+I.fios=girl({extra:`<g fill="none" stroke-width="2" stroke-linecap="round"><path d="M24 17C20 6 40 2 56 12" stroke="#e03131"/><path d="M31 13C36 6 46 8 56 18" stroke="#1c7ed6"/><path d="M39 16C44 14 50 18 56 24" stroke="#f08c00"/></g><g fill="#fff" ${st(1.2)}><circle cx="24" cy="17" r="2.4"/><circle cx="31" cy="13" r="2.4"/><circle cx="39" cy="16" r="2.4"/></g><rect x="54" y="8" width="8" height="20" rx="2" fill="#adb5bd" ${st(1.5)}/>`});
+I.gel=`<path d="M20 22h24l3 32a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" fill="#a5d8ff" ${st()} stroke-linejoin="round"/><rect x="24" y="12" width="16" height="10" rx="2" fill="#1c7ed6" ${st()}/><path d="M29 12l3-8 3 8z" fill="#1c7ed6" ${st()} stroke-linejoin="round"/><path d="M32 30c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="#fff" ${st(1.5)}/>`;
+I.naodoi=`${face({col:'#d3f9d8'})}<circle cx="50" cy="50" r="12" fill="#40c057" ${st()}/><path d="M44 50l4 4 8-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+I.quieto=`${girl()}<path d="M6 16v34M58 16v34" stroke="#1c7ed6" stroke-width="5" stroke-linecap="round"/>`;
+I.olhos=face({m:'calm',closed:1,col:SK});
+
 // k: p pessoas, a ações, s sentimentos, c coisas, o conversa, n não/parar
 const C=(id,t,k,say)=>({id,t,k,say});
 const CORE=[C('sim','Sim','o'),C('nao','Não','n'),C('quero','Eu quero','a'),C('naoquero','Não quero','n'),C('mais','Mais','s'),C('acabou','Acabou','s')];
@@ -125,7 +136,8 @@ const TABS=[
  {id:'comida',t:'Comida',k:'c',cards:[C('agua','Água','c'),C('leite','Leite','c'),C('sumo','Sumo','c'),C('pao','Pão','c'),C('fruta','Fruta','c'),C('bolacha','Bolacha','c'),C('iogurte','Iogurte','c'),C('sopa','Sopa','c'),C('massa','Massa','c'),C('gelado','Gelado','c')]},
  {id:'animais',t:'Animais',k:'c',cards:[C('cao','Cão','c'),C('gato','Gato','c'),C('passaro','Pássaro','c'),C('peixe','Peixe','c'),C('coelho','Coelho','c'),C('vaca','Vaca','c'),C('porco','Porco','c'),C('galinha','Galinha','c')]},
  {id:'atividades',t:'Atividades',k:'a',cards:[C('brincar','Brincar','a'),C('musica','Música','c'),C('tv','Televisão','c'),C('tablet','Tablet','c'),C('desenhar','Desenhar','a'),C('passear','Passear','a'),C('baloico','Baloiço','c'),C('carro','Carro','c'),C('banho','Banho','a'),C('escola','Escola','c'),C('casa','Casa','c')]},
- {id:'conversa',t:'Conversa',k:'o',cards:[C('ola','Olá','o'),C('adeus','Adeus','o'),C('obrigado','Obrigado','o'),C('gosto','Gosto','s'),C('naogosto','Não gosto','n'),C('onde','Onde?','o'),C('quem','Quem?','o'),C('espera2','Espera','o')]}
+ {id:'conversa',t:'Conversa',k:'o',cards:[C('ola','Olá','o'),C('adeus','Adeus','o'),C('obrigado','Obrigado','o'),C('gosto','Gosto','s'),C('naogosto','Não gosto','n'),C('onde','Onde?','o'),C('quem','Quem?','o'),C('espera2','Espera','o')]},
+ {id:'exame',t:'Exame',k:'c',cards:[C('hospital','Hospital','c'),C('medico','Médico','p'),C('deitar','Deitar','a'),C('gel','Gel no cabelo','c'),C('touca','Touca','c'),C('fios','Fios na cabeça','c'),C('naodoi','Não dói','s'),C('quieto','Ficar quieta','a'),C('olhos','Fechar os olhos','a'),C('dormir','Dormir','a'),C('abraco','Abraço','o'),C('ircasa','Ir para casa','a')]}
 ];
-I.espera2=I.espera;
-const ALL={};for(const c of CORE)ALL[c.id]=c;for(const t of TABS)for(const c of t.cards)ALL[c.id]=c;
+I.espera2=I.espera;I.ircasa=I.casa;
+const ALL={};for(const c of CORE)ALL[c.id]=c;for(const t of TABS)for(const c of t.cards)ALL[c.id]??=c;
